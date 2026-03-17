@@ -1,0 +1,46 @@
+-- Drop existing tables
+DROP TABLE IF EXISTS `item`;
+DROP TABLE IF EXISTS `order`;
+DROP TABLE IF EXISTS `product`;
+DROP TABLE IF EXISTS `user`;
+DROP TABLE IF EXISTS `migration`;
+
+-- Create new tables
+CREATE TABLE `migration` (
+	`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`version` INT NOT NULL,
+	`creation_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE `user` (
+	`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`email` VARCHAR(255) NOT NULL UNIQUE,
+	`password` VARCHAR(255) NOT NULL,
+	`role` VARCHAR(50) NOT NULL DEFAULT 'CUSTOMER'
+);
+
+CREATE TABLE `product` (
+	`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`name` VARCHAR(255) NOT NULL,
+	`price` DECIMAL(10,2) NOT NULL,
+	`stock_quantity` INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE `order` (
+	`id` INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+	`user_id` INT NOT NULL,
+	`total_price` DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+	`creation_date` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+	`state` VARCHAR(36) NOT NULL DEFAULT 'CART',
+	FOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON DELETE RESTRICT
+);
+
+CREATE TABLE `item` (
+	`order_id` INT NOT NULL,
+	`product_id` INT NOT NULL,
+	`quantity` INT NOT NULL DEFAULT 0,
+	`price` DECIMAL(10,2) NOT NULL,
+	PRIMARY KEY (`order_id`, `product_id`),
+	FOREIGN KEY (`order_id`) REFERENCES `order`(`id`) ON DELETE CASCADE,
+	FOREIGN KEY (`product_id`) REFERENCES `product`(`id`) ON DELETE RESTRICT
+);
