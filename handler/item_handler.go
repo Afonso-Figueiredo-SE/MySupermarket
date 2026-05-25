@@ -36,7 +36,12 @@ func NewItemHandler(serveMux *http.ServeMux, m *Middleware, itemService service.
 // The appropriate error responses are sent in case of failure.
 func (h *ItemHandler) CreateItem(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	var createItemRequest = &request.CreateItemRequest{}
 	err := json.NewDecoder(r.Body).Decode(createItemRequest)
@@ -58,7 +63,12 @@ func (h *ItemHandler) CreateItem(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *ItemHandler) UpdateItem(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	var updateItemRequest = &request.UpdateItemRequest{}
 	err := json.NewDecoder(r.Body).Decode(updateItemRequest)
@@ -78,7 +88,12 @@ func (h *ItemHandler) UpdateItem(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *ItemHandler) DeleteItem(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	var deleteItemRequest = &request.DeleteItemRequest{}
 	err := json.NewDecoder(r.Body).Decode(deleteItemRequest)
@@ -98,7 +113,12 @@ func (h *ItemHandler) DeleteItem(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *ItemHandler) GetItemsByOrderID(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	orderID, err := strconv.ParseInt(r.PathValue("id"), 10, 32)
 	if err != nil {

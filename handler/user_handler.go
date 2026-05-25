@@ -57,7 +57,12 @@ func (h *UserHandler) CreateUser(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *UserHandler) UpdateUserPassword(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	var req = &request.UpdateUserPasswordRequest{}
 	err := json.NewDecoder(r.Body).Decode(req)
@@ -77,7 +82,12 @@ func (h *UserHandler) UpdateUserPassword(w http.ResponseWriter, r *http.Request)
 // The appropriate error responses are sent in case of failure.
 func (h *UserHandler) DeleteUser(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	err := h.service.DeleteUser(userID)
 	if err != nil {

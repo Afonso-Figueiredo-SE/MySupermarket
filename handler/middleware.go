@@ -50,7 +50,13 @@ func (m *Middleware) RoleAuthorizationMiddleware(next http.HandlerFunc) http.Han
 
 	return func(w http.ResponseWriter, r *http.Request) {
 
-		role := r.Context().Value("role").(string)
+		contextRole := r.Context().Value("role")
+		role, ok := contextRole.(string)
+		if !ok {
+			http.Error(w, "Failed to retrieve user role", http.StatusInternalServerError)
+			return
+		}
+
 		if role != string(repository.AdministratorRole) {
 			http.Error(w, "Unauthorized", http.StatusUnauthorized)
 			return

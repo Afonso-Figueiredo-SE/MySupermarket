@@ -37,7 +37,12 @@ func NewOrderHandler(serveMux *http.ServeMux, m *Middleware, orderService servic
 // The appropriate error responses are sent in case of failure.
 func (h *OrderHandler) CreateOrder(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	err := h.service.CreateOrder(userID)
 	if err != nil {
@@ -52,7 +57,12 @@ func (h *OrderHandler) CreateOrder(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *OrderHandler) UpdateOrder(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	orderID, err := strconv.ParseInt(r.PathValue("id"), 10, 32)
 	if err != nil {
@@ -78,7 +88,12 @@ func (h *OrderHandler) UpdateOrder(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *OrderHandler) DeleteOrder(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	orderID, err := strconv.ParseInt(r.PathValue("id"), 10, 32)
 	if err != nil {
@@ -97,7 +112,12 @@ func (h *OrderHandler) DeleteOrder(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *OrderHandler) GetOrders(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	orders, err := h.service.GetOrdersByUserID(userID)
 	if err != nil {
@@ -118,7 +138,12 @@ func (h *OrderHandler) GetOrders(w http.ResponseWriter, r *http.Request) {
 // The appropriate error responses are sent in case of failure.
 func (h *OrderHandler) GetCartOrder(w http.ResponseWriter, r *http.Request) {
 
-	userID := r.Context().Value("userID").(int32)
+	contextUserID := r.Context().Value("userID")
+	userID, ok := contextUserID.(int32)
+	if !ok {
+		http.Error(w, "Failed to retrieve user id", http.StatusInternalServerError)
+		return
+	}
 
 	order, err := h.service.GetCartOrderByUserID(userID)
 	if err != nil {
